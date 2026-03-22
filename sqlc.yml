@@ -1,0 +1,18 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries:
+      - "sql/query.sql"
+    schema:
+      - "sql/schema.sql"
+    gen:
+      go:
+        sql_package: "pgx/v5"
+        package: "orm"
+        out: "pkg/sqlc/orm"
+        emit_db_tags: true
+        emit_json_tags: true
+        emit_result_struct_pointers: true
+        emit_enum_valid_method: true
+        json_tags_case_style: "pascal"
+        emit_interface: true
